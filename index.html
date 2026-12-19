@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>weatherReport — SDG 13 Local Climate Impact</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav id="navbar" aria-label="Main navigation">
+      <div id="logo">
+        <a href="#home" aria-label="weatherReport Home">🌦️ weatherReport</a>
+      </div>
+
+      <ul id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#history-section">Past 15 Days</a></li>
+        <li><a href="#explorer-section">Explore Data</a></li>
+        <li><a href="#add-record-section">Report Data</a></li>
+        <li><a href="#about">SDG 13</a></li>
+        <li><button id="theme-toggle" type="button" aria-pressed="false">🌙 Dark</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="home" aria-labelledby="home-heading">
+      <h1 id="home-heading">Local Climate Report — Kathmandu Valley</h1>
+      <p class="subtitle">Track daily temperature, rainfall, and humidity for SDG 13 (Climate Action). Search a city to see yesterday, today, tomorrow, and the past 15 days.</p>
+
+      <div id="search-container">
+        <div class="input-group">
+          <label for="city-input">City</label>
+          <input type="text" id="city-input" placeholder="e.g. Kathmandu" list="city-suggestions">
+          <datalist id="city-suggestions">
+            <option value="Kathmandu"></option>
+            <option value="Bhaktapur"></option>
+            <option value="Lalitpur"></option>
+          </datalist>
+        </div>
+
+        <button id="search-btn" type="button">Search City</button>
+        <button id="my-location-btn" type="button" class="btn-outline">📍 Use My Location</button>
+      </div>
+
+      <fieldset id="unit-switch">
+        <legend class="sr-only">Temperature Unit</legend>
+        <label><input type="radio" name="unit" value="celsius" checked> °C</label>
+        <label><input type="radio" name="unit" value="fahrenheit"> °F</label>
+      </fieldset>
+
+      <p id="message" role="status" aria-live="polite"></p>
+
+      <div id="recent-searches">
+        <h2>Recent Searches</h2>
+        <ul id="recent-list"></ul>
+      </div>
+    </section>
+
+    <section id="report-section" aria-labelledby="report-title">
+      <h2 id="report-title">3-Day Forecast for: <span id="searched-place">---</span></h2>
+
+      <div id="cards-container">
+        <article class="card" id="card-yesterday">
+          <h3>Yesterday</h3>
+          <p class="date">Date: --</p>
+          <p class="icon" aria-hidden="true">☁️</p>
+          <p class="temp">Temp: --</p>
+          <p class="condition">Condition: --</p>
+          <p class="humidity">Humidity: -- %</p>
+          <p class="wind">Wind: -- km/h</p>
+          <p class="rain">Rain: --</p>
+        </article>
+
+        <article class="card card-featured" id="card-today">
+          <h3>Today</h3>
+          <p class="date">Date: --</p>
+          <p class="icon" aria-hidden="true">☀️</p>
+          <p class="temp">Temp: --</p>
+          <p class="condition">Condition: --</p>
+          <p class="humidity">Humidity: -- %</p>
+          <p class="wind">Wind: -- km/h</p>
+          <p class="rain">Rain: --</p>
+        </article>
+
+        <article class="card" id="card-tomorrow">
+          <h3>Tomorrow</h3>
+          <p class="date">Date: --</p>
+          <p class="icon" aria-hidden="true">🌧️</p>
+          <p class="temp">Temp: --</p>
+          <p class="condition">Condition: --</p>
+          <p class="humidity">Humidity: -- %</p>
+          <p class="wind">Wind: -- km/h</p>
+          <p class="rain">Rain: --</p>
+        </article>
+      </div>
+
+      <aside id="tip-box" aria-label="Tip of the day">
+        <h3>💡 Tip of the Day</h3>
+        <p id="tip-text">Search a city to get a weather tip.</p>
+      </aside>
+    </section>
+
+    <section id="history-section" aria-labelledby="history-title">
+      <h2 id="history-title">Past 15 Days Climate: <span id="history-place">---</span></h2>
+      <p id="history-subtitle" class="subtitle">Select a date prior to 18 Dec 2026 to view its report card.</p>
+
+      <div class="summary-grid" aria-label="15-day summary statistics">
+        <div class="summary-card">
+          <span class="summary-label">15-Day Avg High</span>
+          <span class="summary-value" id="avg-max">--</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">15-Day Avg Low</span>
+          <span class="summary-value" id="avg-min">--</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Avg Humidity</span>
+          <span class="summary-value" id="avg-humidity">--</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Rainy Days</span>
+          <span class="summary-value" id="rainy-days">--</span>
+        </div>
+      </div>
+
+      <div id="history-controls">
+        <button id="prev-date-btn" type="button">◀ Prev Day</button>
+        <div class="inline-field">
+          <label for="history-date-input" class="sr-only">Choose a past date</label>
+          <input type="date" id="history-date-input">
+        </div>
+        <button id="next-date-btn" type="button">Next Day ▶</button>
+      </div>
+
+      <div id="history-card-wrapper">
+        <article class="card card-featured" id="card-history">
+          <h3 id="history-card-heading">Selected Day</h3>
+          <p class="date">Date: --</p>
+          <p class="icon" aria-hidden="true">📅</p>
+          <p class="temp">Temp: --</p>
+          <p class="condition">Condition: --</p>
+          <p class="humidity">Humidity: -- %</p>
+          <p class="wind">Wind: -- km/h</p>
+          <p class="rain">Rain: --</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="explorer-section" aria-labelledby="explorer-title">
+      <h2 id="explorer-title">Explore All Climate Records</h2>
+      <p class="subtitle">Filter by city or weather condition, search by text, sort by temperature or date, and bookmark favourite days.</p>
+
+      <div id="explorer-controls">
+        <div class="control-item">
+          <label for="filter-search">Search records</label>
+          <input type="search" id="filter-search" placeholder="Search city, date, condition...">
+        </div>
+
+        <div class="control-item">
+          <label for="filter-city">City</label>
+          <select id="filter-city">
+            <option value="all">All Cities</option>
+          </select>
+        </div>
+
+        <div class="control-item">
+          <label for="filter-condition">Condition</label>
+          <select id="filter-condition">
+            <option value="all">All Conditions</option>
+          </select>
+        </div>
+
+        <div class="control-item">
+          <label for="sort-by">Sort by</label>
+          <select id="sort-by">
+            <option value="date-desc">Date: Newest first</option>
+            <option value="date-asc">Date: Oldest first</option>
+            <option value="tempMax-desc">Max Temp: High to Low</option>
+            <option value="tempMax-asc">Max Temp: Low to High</option>
+            <option value="humidity-desc">Humidity: High to Low</option>
+            <option value="humidity-asc">Humidity: Low to High</option>
+          </select>
+        </div>
+
+        <div class="control-actions">
+          <button id="fav-filter-btn" type="button" class="btn-outline" aria-pressed="false">☆ Favourites Only</button>
+          <button id="copy-link-btn" type="button" class="btn-outline">🔗 Share View</button>
+        </div>
+      </div>
+
+      <div class="summary-grid" id="explorer-summary" aria-live="polite">
+        <div class="summary-card">
+          <span class="summary-label">Records Shown</span>
+          <span class="summary-value" id="exp-count">0</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Avg Max Temp</span>
+          <span class="summary-value" id="exp-avg-max">--</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Total Rainfall</span>
+          <span class="summary-value" id="exp-total-rain">0 mm</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Saved Favourites</span>
+          <span class="summary-value" id="exp-fav-count">0</span>
+        </div>
+      </div>
+
+      <div id="records-grid"></div>
+      <p id="records-empty" class="empty-message" hidden>No climate records match your current search or filter.</p>
+    </section>
+
+    <section id="add-record-section" aria-labelledby="add-record-title">
+      <h2 id="add-record-title">Report a New Climate Observation</h2>
+      <p class="subtitle">Add a real daily reading you measured locally. Saved records are stored in your browser's localStorage.</p>
+
+      <form id="record-form" novalidate>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="form-city">City <span class="req">*</span></label>
+            <input type="text" id="form-city" name="city" required placeholder="e.g. Kathmandu">
+            <span class="error-msg" id="err-city" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="form-date">Date <span class="req">*</span></label>
+            <input type="date" id="form-date" name="date" required>
+            <span class="error-msg" id="err-date" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="form-temp-max">Max Temp (°C) <span class="req">*</span></label>
+            <input type="number" id="form-temp-max" name="tempMax" step="0.1" required placeholder="e.g. 19.5">
+            <span class="error-msg" id="err-tempMax" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="form-temp-min">Min Temp (°C) <span class="req">*</span></label>
+            <input type="number" id="form-temp-min" name="tempMin" step="0.1" required placeholder="e.g. 5.2">
+            <span class="error-msg" id="err-tempMin" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="form-humidity">Humidity (%) <span class="req">*</span></label>
+            <input type="number" id="form-humidity" name="humidity" min="0" max="100" required placeholder="0–100">
+            <span class="error-msg" id="err-humidity" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="form-wind">Max Wind (km/h) <span class="req">*</span></label>
+            <input type="number" id="form-wind" name="windMax" min="0" step="0.1" required placeholder="e.g. 12.0">
+            <span class="error-msg" id="err-windMax" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="form-rain">Rainfall (mm) <span class="req">*</span></label>
+            <input type="number" id="form-rain" name="rainMm" min="0" step="0.1" required placeholder="e.g. 0.0">
+            <span class="error-msg" id="err-rainMm" role="alert"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="form-condition">Condition <span class="req">*</span></label>
+            <select id="form-condition" name="condition" required>
+              <option value="">-- Choose condition --</option>
+              <option value="Clear sky">Clear sky</option>
+              <option value="Mostly clear">Mostly clear</option>
+              <option value="Partly cloudy">Partly cloudy</option>
+              <option value="Overcast">Overcast</option>
+              <option value="Fog">Fog</option>
+              <option value="Light rain">Light rain</option>
+            </select>
+            <span class="error-msg" id="err-condition" role="alert"></span>
+          </div>
+        </div>
+
+        <button type="submit">Save Observation</button>
+        <p id="form-success" class="success-msg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About SDG 13: Climate Action</h2>
+      <p>
+        Sustainable Development Goal 13 calls for urgent action to combat climate change and its impacts.
+        In Kathmandu Valley, shifting winter temperatures, fog, and unseasonal rainfall affect daily commuting,
+        farming, and public health.
+      </p>
+      <p>
+        According to the <strong>Department of Hydrology and Meteorology (DHM) Nepal Climate Summary 2023</strong>,
+        Nepal's average annual maximum temperature reached <strong>27.9°C</strong> (0.6°C above normal) and
+        minimum temperature reached <strong>15.6°C</strong> (0.5°C above normal), while total precipitation was
+        <strong>91.2% of normal</strong> (~1570.4 mm). Tracking local daily conditions helps communities understand
+        short-term patterns and prepare accordingly.
+      </p>
+      <p class="data-note">
+        <em>Note: The bundled sample records in <code>data.json</code> are placeholder data for demonstration.
+        Replace them with your own real local observations before final submission.</em>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 weatherReport — BIT60124 Web Technology Assignment 1 (SDG 13)</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
